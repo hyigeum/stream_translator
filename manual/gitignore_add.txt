@@ -1,0 +1,2 @@
+# API 키 파일은 저장소(GitHub 등)에 올리지 않기
+env.json

@@ -1,0 +1,33 @@
+<!--
+  파일 위치(프로젝트 안): android/app/src/main/AndroidManifest.xml
+  flutter create 가 만들어 준 파일에서 "(추가 1)" "(추가 2)" 두 군데만 넣으면 됩니다.
+  나머지는 건드리지 마세요.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- (추가 1) 인터넷 권한: 없으면 '디버그 실행'은 되는데 '릴리스 APK'에서만 번역이 안 됩니다 -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- (추가) 마이크 권한: 실시간 탭이 방송 소리를 폰 마이크로 듣는 데 필요 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
+    <application
+        android:label="stream_translator"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <!-- ... (원래 있던 내용 그대로) ... -->
+    </application>
+
+    <!-- flutter create 가 이미 만들어 둔 queries 블록 "안에" (추가 2)만 끼워 넣습니다 -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+
+        <!-- (추가 2) Android 11 이상에서 TTS(음성 합성) 엔진을 찾기 위해 필요 -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+    </queries>
+</manifest>
